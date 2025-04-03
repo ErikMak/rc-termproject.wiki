@@ -102,10 +102,12 @@ Enter new password for user "postgres":
 ```
 ## 8. Установка пакетов PHP Extensions
 ```bash
-> sudo apt-get install -y php-common php-mysql php-zip php-gd php-mbstring php-curl php-xml php-bcmath php-pgsql
+> sudo apt-get install -y php-common php-mysql php-zip php-gd php-mbstring php-curl php-xml php-bcmath php-pgsql php8.2-pgsql
 ```
 В окне с предложением рестарта нажать ENTER
-## 9. Создание БД и пользователя БД
+## 9. Активировать пакеты в конфиге php.ini
+Перейти в директорию `/etc/php/8.2/fpm` и открыть конфиг `php.ini`. Раскомментировать необходимые пакеты.
+## 10. Создание БД и пользователя БД
 ```bash
 > sudo su postgres
 > createuser -P --interactive 
