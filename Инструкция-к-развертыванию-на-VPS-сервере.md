@@ -126,5 +126,11 @@ Shall the new role be a superuser? (y/n) y
 You are connected to database "recar_db" as user "rcadmin" on host "localhost" (address "127.0.0.1") at port "5432".
 SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
 ```
+# Клонирование проекта
+Необходимо перейти в директорию `/var/www/html` и выполнить команду 
+```bash
+> sudo git clone https://github.com/ErikMak/rc-termproject.git
+```
+После клонирования репозитория можно перейти к настройке маршрутизации nginx и laravel.
 
 
