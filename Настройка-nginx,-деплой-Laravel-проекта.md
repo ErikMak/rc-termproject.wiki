@@ -45,7 +45,7 @@ server {
         server_name _;
 
         location / {
-                try_files $uri $uri/ /index.php?query_string;
+                try_files $uri $uri/ /index.php$is_args$args;
         }
         location /dtp-prediction/ {
                 proxy_pass http://127.0.0.1:8000/;
