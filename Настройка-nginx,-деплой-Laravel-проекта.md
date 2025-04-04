@@ -33,6 +33,44 @@
 ```bash
 > nano default
 ```
+Скопируйте следующий код:
+```                                     
+server {                               
+        listen 80 default_server;      
+        listen [::]:80 default_server; 
+        root /var/www/rc-termproject/recarBackend/public;
+
+        index index.php;
+
+        server_name _;
+
+        location / {
+                try_files $uri $uri/ /index.php?query_string;
+        }
+        location /dtp-prediction/ {
+                proxy_pass http://127.0.0.1:8000/;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+        location ~ \.php$ {
+                fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+                fastcgi_index index.php;
+                fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+                include fastcgi_params;
+                fastcgi_hide_header X-powered-By;
+        }
+        location ~ /\.(?!well-known).* {
+                deny all;
+        }
+}
+```
+Перезагрузите nginx
+```bash
+> sudo systemctl reload nginx
+```
 # Выдача прав
 Ввести следующие команды, если при открытии сайта возникает ошибка Permission Denied
 ```bash
