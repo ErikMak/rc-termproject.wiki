@@ -28,7 +28,7 @@
 > sudo php artisan jwt:secret
 ```
 # Маршрутизация nginx
-## Настройка конфигурации
+## 1. Настройка конфигурации
 Перейдите в директорию `/etc/nginx/sites-available` и откройте конфиг `default`
 ```bash
 > nano default
