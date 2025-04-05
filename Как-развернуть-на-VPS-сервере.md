@@ -133,6 +133,59 @@ SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, co
 ```bash
 > sudo git clone https://github.com/ErikMak/rc-termproject.git
 ```
-После клонирования репозитория можно перейти к настройке маршрутизации nginx и laravel.
+# Маршрутизация nginx
+## 1. Настройка конфигурации
+Перейдите в директорию `/etc/nginx/sites-available` и откройте конфиг `default`
+```bash
+> nano default
+```
+Скопируйте следующий код:
+```                                     
+server {                               
+        listen 80 default_server;      
+        listen [::]:80 default_server; 
+        root /var/www/rc-termproject/recarBackend/public;
+
+        index index.php;
+
+        server_name _;
+
+        location / {
+                try_files $uri $uri/ /index.php$is_args$args;
+        }
+        location /dtp-prediction/ {
+                proxy_pass http://127.0.0.1:8000/;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+        location ~ \.php$ {
+                fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+                fastcgi_index index.php;
+                fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+                include fastcgi_params;
+                fastcgi_hide_header X-powered-By;
+        }
+        location ~ /\.(?!well-known).* {
+                deny all;
+        }
+}
+```
+Перезагрузите nginx
+```bash
+> sudo systemctl reload nginx
+```
+# Выдача прав
+Ввести следующие команды, если при открытии сайта возникает ошибка Permission Denied
+```bash
+> sudo chown -R root:www-data -R /var/www/rc-termproject
+> sudo chmod -R 777 /var/www/rc-termproject
+> php artisan cache:clear
+> sudo composer dump-autoload
+```
+# Подготовка проекта Laravel
+Следующие шаги схожи с [запуском проекта Laravel локально](https://github.com/ErikMak/rc-termproject/wiki/%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0-%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE), за исключением запуска hot-reload сервера командой `php artisan serve`
 
 
